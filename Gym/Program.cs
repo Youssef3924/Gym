@@ -1,5 +1,9 @@
 using Gym.Contexts;
+using Gym.Profiles;
 using Gym.Repositories;
+using Gym.Services.Classes;
+using Gym.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym
@@ -11,7 +15,13 @@ namespace Gym
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(o =>
+            {
+                o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService,MemberService>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddDbContext<GymDbContext>(options =>
@@ -19,6 +29,10 @@ namespace Gym
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             }
             );
+            builder.Services.AddAutoMapper(Config =>
+            { Config.AddProfile(new MappingProfile()); }
+
+                );
 
             var app = builder.Build();
 
