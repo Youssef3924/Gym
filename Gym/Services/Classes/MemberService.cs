@@ -3,6 +3,7 @@ using Gym.Entities;
 using Gym.Repositories;
 using Gym.Services.Interfaces;
 using Gym.ViewModels.MemberViewModels;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Gym.Services.Classes
 {
@@ -15,6 +16,20 @@ namespace Gym.Services.Classes
         {
             _memberRepository = memberRepository;
             mapper = Mapper;
+        }
+
+        public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            var IsOld = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.Now).AddYears(-16);
+            if (!IsOld) return false;
+            var emailExist=await _memberRepository.AnyAsync(e=>e.Email == model.Email,ct);
+            var phoneExist=await _memberRepository.AnyAsync(p=>p.Phone == model.Phone,ct);
+
+            if (emailExist || phoneExist) return false;
+
+            var member = mapper.Map<CreateMemberViewModel, Member>(model);
+            return await _memberRepository.AddMemberAsync(member,ct)>0;
+           
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
@@ -35,5 +50,8 @@ namespace Gym.Services.Classes
          
             return memberDetailsViewModel;
         }
+
+        pu
+  
     }
 }

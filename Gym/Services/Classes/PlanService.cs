@@ -71,9 +71,7 @@ namespace Gym.Services.Classes
                 return false;
             }
 
-            plan.Description = UpdatedPlan.Description;
-            plan.DurationDays = UpdatedPlan.DurationDays;
-            plan.Price = UpdatedPlan.Price;
+            mapper.Map(plan, UpdatedPlan);
             plan.UpdatedAt = DateTime.UtcNow;
             return await _planRepository.UpdatePlanAsync(ct) > 0;
         }

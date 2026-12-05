@@ -1,4 +1,5 @@
-﻿using Gym.ViewModels.MemberViewModels;
+﻿using Gym.Entities;
+using Gym.ViewModels.MemberViewModels;
 
 namespace Gym.Services.Interfaces
 {
@@ -7,5 +8,9 @@ namespace Gym.Services.Interfaces
         public Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct=default);
 
         public Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int id,CancellationToken ct=default);
+
+        public Task<bool> CreateMemberAsync(CreateMemberViewModel member, CancellationToken ct = default);
+
+        
     }
 }

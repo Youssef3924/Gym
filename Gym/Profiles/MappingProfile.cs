@@ -29,6 +29,17 @@ namespace Gym.Profiles
                  src.MemberSubscriptions.First().Plan.Name : null));
             CreateMap<Plan, PlanViewModel>();
             CreateMap<Plan, UpdatePlanViewModel>();
+            CreateMap< UpdatePlanViewModel,Plan>()
+                .ForMember(dest=>dest.Name,opt=>opt.Ignore());
+
+            CreateMap<CreateMemberViewModel, Member>()
+                .ForMember(dest => dest.Address,
+                opt => opt.MapFrom(src => new Address
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    City = src.City,
+                    Country = src.Country,
+                }));
             
         }
     }

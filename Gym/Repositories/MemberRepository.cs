@@ -1,6 +1,7 @@
 ﻿using Gym.Contexts;
 using Gym.Entities;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace Gym.Repositories
 {
@@ -30,6 +31,25 @@ namespace Gym.Repositories
                 .FirstOrDefaultAsync(m=>m.Id == id,ct);
         }
 
-       
+        public async Task<int> AddMemberAsync(Member member, CancellationToken ct)
+        {
+            _dbContext.Members.Add(member);
+            try 
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+
+            }
+            catch (DbUpdateException ex) 
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<Member,bool>> expression, CancellationToken ct = default)
+        {
+            return await _dbContext.Members.AnyAsync(expression, ct);
+        }
     }
 }
