@@ -1,22 +1,20 @@
 ﻿using Gym.Contexts;
 using Gym.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 using System.Linq.Expressions;
 
 namespace Gym.Repositories
 {
-    public class MemberRepository:IMemberRepository
+    public class MemberRepository:GenericRepository<Member>, IMemberRepository
     {
-        private readonly GymDbContext _dbContext;
+        
 
-        public MemberRepository(GymDbContext dbContext)
+        public MemberRepository(GymDbContext dbContext):base(dbContext)
         {
-            _dbContext = dbContext;
+            
         }
-        public async Task<IEnumerable<Member>> GetMembersAsync(CancellationToken ct = default)
-        {
-            return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
-        }
+    
         public async Task<Member?> GetMemberByIdWithCurrentOrUpcomingMembershipsAsync(int id, CancellationToken ct = default)
         {
             return await _dbContext.Members.AsNoTracking().Include(m=>
@@ -31,25 +29,7 @@ namespace Gym.Repositories
                 .FirstOrDefaultAsync(m=>m.Id == id,ct);
         }
 
-        public async Task<int> AddMemberAsync(Member member, CancellationToken ct)
-        {
-            _dbContext.Members.Add(member);
-            try 
-            {
-                return await _dbContext.SaveChangesAsync(ct);
 
-            }
-            catch (DbUpdateException ex) 
-            {
-                Console.WriteLine(ex);
-                return 0;
-            }
-
-        }
-
-        public async Task<bool> AnyAsync(Expression<Func<Member,bool>> expression, CancellationToken ct = default)
-        {
-            return await _dbContext.Members.AnyAsync(expression, ct);
-        }
+       
     }
 }

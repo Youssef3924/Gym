@@ -25,9 +25,9 @@ namespace Gym.ViewModels.MemberViewModels
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can only contain letters and spaces")]
         public string City { get; set; } = default!;
 
-        [Required(ErrorMessage = "Street is required")]
-        [StringLength(150, MinimumLength = 2, ErrorMessage = "Street must be between 2 and 150 characters")]
-        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Street can only contain letters, numbers, and spaces")]
+        [Required(ErrorMessage = "Country is required")]
+        [StringLength(150, MinimumLength = 2, ErrorMessage = "Country must be between 2 and 150 characters")]
+        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Country can only contain letters, numbers, and spaces")]
         public string Country { get; set; } = default!;
     }
 }

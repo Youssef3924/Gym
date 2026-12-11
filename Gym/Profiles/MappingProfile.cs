@@ -40,6 +40,23 @@ namespace Gym.Profiles
                     City = src.City,
                     Country = src.Country,
                 }));
+            CreateMap<UpdateMemberViewModel, Member>()
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address.BuildingNumber = src.BuildingNumber;
+                    dest.Address.City = src.City;
+                    dest
+                    .Address.Country = src.Country;
+                });
+
+            CreateMap<Member, UpdateMemberViewModel>()
+                .ForMember(dest => dest.City,
+                opt => opt.MapFrom(src => src.Address.City))
+                .ForMember(dest => dest.Country,
+                opt => opt.MapFrom(src => src.Address.Country))
+                .ForMember(dest => dest.BuildingNumber,
+                opt => opt.MapFrom(src => src.Address.BuildingNumber));
+                
             
         }
     }
